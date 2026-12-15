@@ -1,5 +1,6 @@
-# Cortex.py
+# brainspark.py
 
+import csv
 import random
 import os
 from datetime import datetime # Added for timestamps
@@ -57,13 +58,14 @@ def show_scoring_table():
 def save_leaderboard_data(name, level, score, total, grade, label, iq_score):
     """Saves the CSV data for the leaderboard."""
     try:
-        with open(RESULTS_FILE, "a", encoding="utf-8") as f:
-            f.write(f"{name},{level},{score},{total},{grade},{label},{iq_score}\n")
+        with open(RESULTS_FILE, "a", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow([name, level, score, total, grade, label, iq_score])
     except Exception as e:
         print(f"Could not save leaderboard data: {e}")
 
 # --- NEW FUNCTION ---
-def save_log_entry(name, level, score, total, pct, time, iq_score, grade, label, remark_lines):
+def save_log_entry(name, level, score, total, pct, elapsed, iq_score, grade, label, remark_lines):
     """Saves a human-readable table and remark to the log file."""
     try:
         with open(LOG_FILE, "a", encoding="utf-8") as f:
@@ -93,7 +95,7 @@ def save_log_entry(name, level, score, total, pct, time, iq_score, grade, label,
             f.write(f"| {'Level':<22} | {level.title():<22} |\n")
             f.write(f"| {'Score':<22} | {f'{score}/{total}':<22} |\n")
             f.write(f"| {'Percentage':<22} | {f'{pct:.1f}%':<22} |\n")
-            f.write(f"| {'Time Taken':<22} | {f'{time:.1f} sec':<22} |\n")
+            f.write(f"| {'Time Taken':<22} | {f'{elapsed:.1f} sec':<22} |\n")
             f.write(border_results)
             f.write(f"| {'Estimated IQ Score':<22} | {iq_score:<22} |\n")
             f.write(f"| {'Grade':<22} | {grade:<22} |\n")
@@ -114,9 +116,8 @@ def load_results():
         return []
     lines = []
     try:
-        with open(RESULTS_FILE, "r", encoding="utf-8") as f:
-            for line in f:
-                parts = line.strip().split(",")
+        with open(RESULTS_FILE, "r", newline="", encoding="utf-8") as f:
+            for parts in csv.reader(f):
                 if len(parts) >= 7:
                     name, level, score, total, grade, label, iq_s = parts[:7]
                     try:
@@ -216,6 +217,8 @@ def main():
         choice = input("Select (1-4): ").strip()
 
         map_choice = {"1":"easy", "2":"intermediate", "3":"hard", "4":"advanced"}
+        if choice not in map_choice:
+            print(f"Invalid choice '{choice}', defaulting to easy.")
         level = map_choice.get(choice, "easy")
         pool = levels.get(level, [])
         if not pool:

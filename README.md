@@ -17,8 +17,8 @@ Cortex is an interactive intelligence quotient (IQ) quiz application that assess
 - `quiz_brain.py` - Core quiz logic and question management engine
 - `question_model.py` - Question data structure and metadata
 - `data.py` - Database of 60+ IQ questions across all difficulty levels
-- `Cortex_results.txt` - Leaderboard and results tracking file
-- `Cortex_log.txt` - Detailed session logs
+- `Cortex_results.txt` - Leaderboard data (created automatically when you play)
+- `Cortex_log.txt` - Detailed session logs (created automatically when you play)
 
 ## How to Run
 ```bash
@@ -42,7 +42,6 @@ python brainspark.py
 - **Percentage to IQ Conversion**: Scores range from 70-145 estimated IQ
   - 90-100%: Genius (138-145)
   - 75-89%: Very Intelligent (126-137)
-  - 60-74%: Above Average (113-125)
-  - 40-59%: Average (96-112)
-  - 0-39%: Needs Improvement (70-95)
-# Cortex
+  - 60-74%: Above Average (115-125)
+  - 40-59%: Average (100-114)
+  - 0-39%: Needs Improvement (70-99)
