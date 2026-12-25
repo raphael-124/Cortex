@@ -45,3 +45,11 @@ python brainspark.py
   - 60-74%: Above Average (115-125)
   - 40-59%: Average (100-114)
   - 0-39%: Needs Improvement (70-99)
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for how to get started. Feel free to open an issue for bugs, ideas, or questions.
+
+## Support
+
+If you find this project useful, consider giving it a ⭐ on GitHub — it helps others discover it.
