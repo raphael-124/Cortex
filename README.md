@@ -25,6 +25,13 @@ Cortex is an interactive intelligence quotient (IQ) quiz application that assess
 python brainspark.py
 ```
 
+## Tests
+Run the scoring/grading unit tests with Python's built-in test runner:
+
+```bash
+python -m unittest -v test_scoring.py
+```
+
 ## Usage
 1. Launch the application
 2. Select a difficulty level (easy, intermediate, hard, or advanced)
